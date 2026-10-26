@@ -43,6 +43,10 @@ const zhTranslations = {
   "stream.legal.name": "AI 与<br />法律决策",
   "stream.social.question": "AI 如何帮助我们研究社会过程、检验社会科学理论？",
   "stream.social.body": "我探索 AI 如何支持社会科学中的测量、分析与模拟，并以理论指导研究设计和结果解释。",
+  "crimsense.subtitle": "理论指导的 LLM 智能体犯罪模拟",
+  "crimsense.description": "CrimSense 基于情境行动理论，模拟个人特征与局部环境如何共同影响 LLM 智能体的犯罪决策。框架区分智能体会考虑哪些行动，以及最终选择什么行动，将个体决策与城市犯罪空间分布、警务和环境干预的模拟响应联系起来。",
+  "crimsense.caption": "从人—环境交互到城市犯罪空间分布。",
+  "crimsense.figure_link": "查看大图 ↗",
   "stream.legal.question": "AI 如何影响法律情境中的人类判断与决策？",
   "stream.legal.body": "我研究人们如何评估和使用法律情境中的 AI 建议，重点关注依赖、信任与专业知识的作用。",
   "tag.criminology": "犯罪学",
@@ -52,15 +56,15 @@ const zhTranslations = {
   "tag.hai": "人机交互",
   "news.index": "最新 / 动态",
   "news.title": "近期动态",
-  "news.acceptance.date": "2026年9月",
-  "news.acceptance.text": "我们的论文 <a href=\"#publication-trojan-horse\">《The Trojan Horse in the Courtroom: The Impact of Flawed AI Advice on Legal Discretionary Decision-Making》</a>已获 <em>Legal and Criminological Psychology</em> 接收。",
+  "news.publication.date": "2026年10月",
+  "news.publication.text": "我们的论文 <a href=\"https://doi.org/10.1111/lcrp.70071\" target=\"_blank\" rel=\"noopener noreferrer\">《The Trojan Horse in the Courtroom: The Impact of Flawed AI Advice on Legal Discretionary Decision-Making》</a>已在 <em>Legal and Criminological Psychology</em> 在线发表。",
   "news.prize.date": "2026年9月",
   "news.prize.text": "很高兴获得由剑桥大学犯罪学研究所颁发的 <strong>Manuel López-Rey Graduate Prize</strong>，以表彰在 2025–26 年度犯罪学 MPhil 项目中的最佳学术表现；我在每门课程中均获得 Distinction。",
   "publications.index": "03 / 论文",
   "publications.title": "发表成果",
   "publications.note": "同行评议期刊论文",
   "publication.corresponding": "* 通讯作者",
-  "publication.forthcoming": "即将发表",
+  "publication.online": "已在线发表",
   "publication.one.reference": "栾兴良、<strong>张宏扬</strong>（2024）。数智时代预测性侦查的程序适用。<em>中国刑警学院学报</em>，(5)，40–47。",
   "publication.two.reference": "栾兴良、<strong>张宏扬</strong>（2023）。预测性警务情境下执法启动的程序控制。<em>中国刑警学院学报</em>，(6)，120–128。",
   "contact.index": "04 / 联系",
@@ -74,7 +78,7 @@ const languageButtons = document.querySelectorAll("[data-lang]");
 const streamControls = document.querySelector(".stream-controls");
 const streamButtons = document.querySelectorAll("[data-stream]");
 const streamPanels = document.querySelectorAll("[data-stream-panel]");
-let activeResearchStream = "legal";
+let activeResearchStream = "social";
 
 const selectResearchStream = (stream) => {
   if (![...streamPanels].some((panel) => panel.dataset.streamPanel === stream)) return;
@@ -142,6 +146,10 @@ const applyLanguage = (language, updateUrl = true) => {
   document.querySelector(".inline-meta")?.setAttribute("aria-label", isChinese ? "研究方法" : "Research methods");
   document.querySelector(".profile-photo")?.setAttribute("alt", isChinese ? "张宏扬（Hongyang Leon Zhang）的肖像照片" : "Portrait of Hongyang Leon Zhang (张宏扬)");
   streamControls?.setAttribute("aria-label", isChinese ? "选择研究主线" : "Choose a research stream");
+  document.querySelector(".project-figure > a")?.setAttribute("aria-label", isChinese ? "查看 CrimSense 框架大图" : "View the CrimSense framework figure at full size");
+  document.querySelector(".project-figure img")?.setAttribute("alt", isChinese
+    ? "CrimSense 框架：城市模拟，环境、个人、感知与决策过程，以及犯罪空间分布、人—环境交互和干预三个研究问题。"
+    : "CrimSense framework: urban simulation, the Environment–Person–Perception–Decision process, and three research questions on spatial crime patterns, person–environment interactions, and interventions.");
 
   saveLanguage(activeLanguage);
 
@@ -168,6 +176,13 @@ streamButtons.forEach((button) => {
 selectResearchStream(activeResearchStream);
 if (streamControls) streamControls.hidden = false;
 
+const revealLinkedResearch = () => {
+  if (window.location.hash !== "#crimsense") return;
+  selectResearchStream("social");
+  document.querySelector("#crimsense")?.scrollIntoView();
+};
+window.addEventListener("hashchange", revealLinkedResearch);
+
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
 const initialLanguage = ["en", "zh"].includes(requestedLanguage)
   ? requestedLanguage
@@ -175,6 +190,7 @@ const initialLanguage = ["en", "zh"].includes(requestedLanguage)
     ? "zh"
     : "en";
 applyLanguage(initialLanguage, false);
+revealLinkedResearch();
 
 const closeNavigation = () => {
   nav?.classList.remove("is-open");
