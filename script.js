@@ -65,6 +65,7 @@ const zhTranslations = {
   "publications.note": "同行评议期刊论文",
   "publication.corresponding": "* 通讯作者",
   "publication.online": "已在线发表",
+  "publication.forthcoming": "即将发表",
   "publication.one.reference": "栾兴良、<strong>张宏扬</strong>（2024）。数智时代预测性侦查的程序适用。<em>中国刑警学院学报</em>，(5)，40–47。",
   "publication.two.reference": "栾兴良、<strong>张宏扬</strong>（2023）。预测性警务情境下执法启动的程序控制。<em>中国刑警学院学报</em>，(6)，120–128。",
   "contact.index": "04 / 联系",
